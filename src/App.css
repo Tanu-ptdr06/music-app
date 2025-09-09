@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Variables */
+:root {
+  --mainColor: #222;            /* dark text */
+  --mainLightColor: #333;       /* slightly lighter for subtitles */
+  --mainDimColor: #555;         /* dimmer gray for artist */
+  --cardBg: #ffffff;            /* solid white background */
+}
+
+/* Reset & Body */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: url('/images/bg.jpg') no-repeat center center/cover; /* ✅ ocean background */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);   /* dark overlay */
+  backdrop-filter: blur(10px);      /* blur effect */
+  z-index: -1;
+}
+
+/* Background video (optional) */
+.backgroundVideo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  object-fit: cover;
+  height: 100vh;
+  z-index: -1;
+  filter: saturate(2.5);
+}
+
+/* Dark overlay if video used */
+.blackScreen {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  pointer-events: none;
+  
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Music Player Card */
+.music-Container {
+  width: 350px;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 24px;
+  position: relative;
+
+  padding: 30px;
+  border-radius: 20px;
+  z-index: 2; 
+  background: rgba(255, 255, 255, 0.1);  /* ✅ semi-transparent glass */
+  backdrop-filter: blur(15px);           /* ✅ blur inside card */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+  font-weight: 600;
+  color: #fff; /* white text */
+}
+* ensures card is above overlay */
+  
+
+
+/* Title */
+.musicPlayer {
+  margin: 0;
+  margin-bottom: 10px;
+  color: var(--mainLightColor);
+  font-size: 0.9rem;
+}
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Song Name */
+.music-Head-Name {
+  margin: 0 auto;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--mainColor);
+}
+
+/* Artist */
+.music-Artist-Name {
+  color: var(--mainDimColor);
+  margin: 4px 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+/* Avatar */
+#songAvatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 18px 0;
+  position: relative;
+  cursor: pointer;
+  animation: animateAvatar .5s linear infinite;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+#songAvatar:hover {
+  transform: scale(1.05);
+}
+
+@keyframes animateAvatar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Timer */
+.musicTimerDiv {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 600;
+  color: var(--mainColor);
+}
+
+/* Progress Bar */
+.musicProgressBar {
+  width: 100%;
+  margin-bottom: 16px;
+  height: 10px;
+  border-radius: 5px;
+  outline: none;
+  background: #ddd;
+  accent-color: #007bff; /* makes it blue */
+}
+
+/* Controls */
+.playBtn {
+  font-size: 32px;
+  margin: 8px 10px;
+  color: var(--mainColor);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.musicControler {
+  cursor: pointer;
+  font-size: 28px;
+  color: var(--mainColor);
+}
+
+/* Change Background Button */
+.changeBackBtn {
+  width: 200px;
+  height: 15px;
+  background-color: #eee;
+  position: absolute;
+  border-radius: 12px 12px 0 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: .3s;
+  color: #444;
+  cursor: pointer;
+  padding: 3px 0 0 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.changeBackBtn:hover {
+  height: 30px;
+  color: #222;
+}
+
+/* Image fitting helpers */
+.objectFitCover { object-fit: cover; }
+.objectFitContain { object-fit: contain; }
+
+/* YouTube Sub Link */
+.youtube-Subs {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  text-decoration: none;
+  color: #222;
+  display: flex;
+  align-items: center;
+}
+
+.youtube-Subs img {
+  height: 24px;
+}
+
+.youtube-Subs p {
+  margin: 0;
+  margin-left: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+    background: rgba(255, 255, 255, 0.2); /* transparent background */
+  backdrop-filter: blur(10px); /* frosted glass effect */
+  border-radius: 20px;
+  padding: 20px;
+}
